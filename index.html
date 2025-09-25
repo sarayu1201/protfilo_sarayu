@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinaya Sarayu Allampalli | Portfolio</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Montserrat:wght@400;700&display=swap');
+
+        :root {
+            --background: #0d1117;
+            --primary-accent: #11a2f7;
+            --secondary-accent: #f711a2;
+            --text-color: #c9d1d9;
+            --card-color: #161b22;
+            --border-color: #30363d;
+        }
+
+        body {
+            font-family: 'manrope', sans-serif;
+            background-color: var(--background);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HEADER - Futuristic and Animated */
+        header {
+            text-align: center;
+            padding: 150px 0;
+            background: radial-gradient(circle at center, rgba(17, 162, 247, 0.1), transparent 50%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .header-bg-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, var(--primary-accent) 0%, transparent 20%),
+                        radial-gradient(circle at bottom left, var(--secondary-accent) 0%, transparent 20%);
+            opacity: 0.15;
+            animation: bgGlow 15s infinite ease-in-out alternate;
+            z-index: 0;
+        }
+
+        .profile-pic-container {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--primary-accent);
+            box-shadow: 0 0 20px var(--primary-accent);
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+            animation: zoomIn 1s ease-out;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .intro-text h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            color: var(--text-color);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+            font-family: 'Roboto Mono', monospace;
+            animation: typing 2s steps(20, end) forwards;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 0;
+        }
+
+        .intro-text .role {
+            font-size: 1.6rem;
+            color: var(--secondary-accent);
+            font-style: italic;
+            text-shadow: 0 0 10px var(--secondary-accent);
+            margin-top: 10px;
+        }
+
+        .contact-info a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 0 15px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* SECTION TITLES */
+        h2.section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: var(--primary-accent);
+            position: relative;
+            font-family: 'Roboto Mono', monospace;
+            text-shadow: 0 0 10px rgba(17, 162, 247, 0.3);
+        }
+
+        h2.section-title::after {
+            content: '';
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-accent), var(--secondary-accent));
+            display: block;
+            margin: 15px auto 0;
+            animation: titleUnderline 2s infinite ease-in-out alternate;
+        }
+
+        /* CARD STYLING */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:nth-child(even) {
+            border-radius: 50px 10px 50px 10px; /* Varied shape */
+        }
+        
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(17, 162, 247, 0.5);
+            border-color: var(--primary-accent);
+        }
+
+        .card h3 {
+            color: var(--primary-accent);
+            font-size: 1.8rem;
+            margin-top: 0;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .card p {
+            font-size: 1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card li {
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--card-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px solid var(--border-color);
+        }
+
+        /* ANIMATIONS */
+        @keyframes bgGlow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes titleUnderline {
+            0% { transform: scaleX(0.5); }
+            50% { transform: scaleX(1); }
+            100% { transform: scaleX(0.5); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .role { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .grid-container { grid-template-columns: 1fr; }
+            .section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-bg-glow"></div>
+    <header>
+        <div class="profile-pic-container">
+            <img src="profile.jpg" alt="Vinaya Sarayu Allampalli" class="profile-pic">
+        </div>
+        <div class="intro-text">
+            <h1>Vinaya Sarayu Allampalli</h1>
+            <p class="role">B.Tech Student | Class Representative | Web Developer</p>
+            <div class="contact-info">
+                <a href="mailto:allampallisarayu64@gmail.com">Email</a> |
+                <a href="https://linkedin.com/in/vinaya-sarayu-660b72290/" target="_blank">LinkedIn</a> |
+                <a href="https://github.com/sarayu1201" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="card">
+                    <p>I am a dedicated and high-achieving student pursuing a B.Tech in Information Technology at Aditya College of Engineering & Technology, with a CGPA of 9.01/10 and an academic percentage of 82.60%.As the Class Representative, I excel in both academics and leadership.</p>
+                    <p>I am a regular coder with a Gold Badge on CodeChef and have solved over 150 problems on LeetCode, demonstrating strong skills in algorithms and problem-solving. My passion for writing stories and cooking informs my creative approach to problem-solving, and my love for music and friends keeps me collaborative and positive.</p>
+                    <p>Beyond the classroom, I am a storyteller at heart, finding creative expression in writing different genres. This has honed my ability to not only write code but also craft engaging narratives for projects and communicate complex ideas clearly. Similarly, my love for cooking has taught me the importance of a systematic approach, precise execution, and balancing diverse components to create a cohesive final product. These passions enrich my technical work, allowing me to bring a unique blend of creativity and discipline to every project.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section-title">Technical Skills & Certifications</h2>
+                <div class="grid-container">
+                    <div class="card">
+                        <h3>Programming</h3>
+                        <ul>
+                            <li>C, C++, Java, Python, SQL, Excel, JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Frameworks & Tools</h3>
+                        <ul>
+                            <li>Django, React </li>
+                            <li>GitHub, Linux, Canva, GPT, Sora </li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Certifications</h3>
+                        <ul>
+                            <li>Java: Oracle Java Foundations Associate (2025) </li>
+                            <li>C: Cisco CLA C Essentials</li>
+                            <li>Python: Red Hat RH134 System Administration II (2024), Cisco Python Essentials 1 </li>
+                            <li>HTML/CSS: Certiport IT Specialist </li>
+                            <li>AI: Google Cloud Skill Badges for Generative AI with Gemini, Vertex AI Prompt Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <div class="grid-container">
+                    <div class="card">
+                        <h3>STEMQuest</h3>
+                        <p>A gamified learning platform for 6th to 12th-grade students. It features educational games, teacher tracking, and provides offline resources, making it compatible with low-cost devices.</p>
+                    </div>
+                    <div class="card">
+                        <h3>SkillTrove (Jul 2025)</h3>
+                        <p>A gamified, AI-based quiz platform for placement preparation with features like XP coins, a streak tracker, a leaderboard, and a chatbot mentor.Built the UI with HTML, CSS, and JavaScript as part of a 6-member team.</p>
+                    </div>
+                    <div class="card">
+                        <h3>BookMate (Jun 2025)</h3>
+                        <p>A web app for centralized academic/career resource management.It provides semester prep and interview readiness tools.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Automated Car Catalog System</h3>
+                        <p>A project from the APSCHE SmartBridge Virtual Internship that streamlined inventory, pricing, and rentals using ServiceNow CSA.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <div class="container">
+                <h2 class="section-title">Experience & Leadership</h2>
+                <div class="grid-container">
+                    <div class="card">
+                        <h3>Frontend Developer Intern</h3>
+                        <p>Technical Hub pvt limited (May-Jun 2025)</p>
+                        <ul>
+                            <li>Built responsive frontends using HTML, CSS, and JavaScript.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Social Media Manager</h3>
+                        <p>Ghost Coder (StartUp) </p>
+                        <ul>
+                            <li>Created content calendars, copy, and visuals.</li>
+                            <li>Tracked KPIs like engagement, reach, and CTR.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Leadership Roles</h3>
+                        <ul>
+                            <li>Class Representative, bridging communication between faculty and students.</li>
+                            <li>Team leader for various technical projects.</li>
+                            <li>Volunteer for events, including the on-campus Google Developer Groups (GDG) event at ACET.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vinaya Sarayu Allampalli. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll('.section');
+
+        const observerOptions = {
+            root: null,
+            threshold: 0.2,
+            rootMargin: "0px"
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
